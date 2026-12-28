@@ -1,4 +1,4 @@
-# 🎯 Focus State – Focus & Productivity Workspace
+# Focus State – Focus & Productivity Workspace
 
 **Find your focus. Build your momentum. Make every session count.**
 
@@ -8,7 +8,7 @@ It combines a customizable Pomodoro timer, immersive background environments, am
 
 ---
 
-## ✨ Overview
+## Overview
 
 Staying focused in a world full of distractions can be challenging. Focus State was created to make focused work sessions more engaging, organised, and productive.
 
@@ -18,37 +18,40 @@ With its modern interface and immersive environments, users can create a comfort
 
 ---
 
-## 🚀 Features
+## Features
 
-### ⏱️ 1. Customizable Pomodoro Timer
+### 1. Customizable Pomodoro Timer
+
 - Dedicated Focus, Short Break, and Long Break modes.
 - Start, pause, and reset timer functionality.
 - Automatic detection of completed sessions.
 - Automatic transition between focus sessions and breaks.
 - Customizable focus and break durations.
 
-### 🌧️ 2. Immersive Background Environments
+### 2. Immersive Background Environments
 
 Choose from different atmospheric backgrounds to create your preferred working environment.
 
-- 🌃 City
-- 🌧️ Rain
-- 🌳 Nature
-- 🌊 Ocean
+- City
+- Rain
+- Nature
+- Ocean
 
 Each environment features a corresponding background video and ambient sound to create an immersive working atmosphere.
 
-### 🔊 3. Ambient Sound Controls
+### 3. Ambient Sound Controls
+
 - Background sounds corresponding to the selected environment.
 - Adjustable volume controls.
 - Mute and unmute functionality.
 - Looping ambient audio during work sessions.
 
-### 📊 4. Productivity Statistics Dashboard
+### 4. Productivity Statistics Dashboard
 
 Monitor your productivity and understand how effectively you use your time.
 
 The dashboard includes:
+
 - Total focus time today.
 - Number of completed sessions today.
 - Total focus time over the last seven days.
@@ -57,21 +60,24 @@ The dashboard includes:
 - Overall completed sessions.
 - Weekly productivity visualization.
 
-### 📌 5. Task Tracking
+### 5. Task Tracking
+
 - Add a task or activity you want to focus on.
 - Save your current task using browser localStorage.
 - Keep your task available after refreshing the page.
 
-### 🔔 6. Browser Notifications
+### 6. Browser Notifications
+
 - Notifications when a focus session is completed.
 - Notifications when a break ends.
 - Stay informed without constantly checking the timer.
 
-### 🔥 7. Daily Productivity Streak
+### 7. Daily Productivity Streak
 
 Track consecutive days of completing focus sessions and build a consistent productivity habit.
 
-### ⚙️ 8. Customization and Settings
+### 8. Customization and Settings
+
 - Adjust Pomodoro duration.
 - Customize short and long breaks.
 - Change background environments.
@@ -80,12 +86,12 @@ Track consecutive days of completing focus sessions and build a consistent produ
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 Focus State is built using front-end web technologies.
 
 | Technology | Purpose |
-|---|---|
+| --- | --- |
 | HTML5 | Structure and content of the website |
 | CSS3 | Styling, layouts, animations and responsive design |
 | JavaScript | Timer functionality, interactions and productivity calculations |
@@ -97,7 +103,7 @@ Focus State is built using front-end web technologies.
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 Focus-State/
@@ -129,47 +135,17 @@ Focus-State/
 
 ---
 
-## 💻 Getting Started
+## Access the Website
 
-Follow these steps to run Focus State locally.
+You can access and use Focus State directly through the live website.
 
-### Prerequisites
-- A modern web browser such as Google Chrome, Microsoft Edge, or Firefox.
-- Visual Studio Code (recommended).
-- Live Server extension for VS Code.
+Simply visit the website using the link provided in the **About** section of this GitHub repository.
 
-### Installation
-
-**1. Clone the repository**
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-**2. Open the project folder**
-
-```bash
-cd Focus-State
-```
-
-**3. Open the project in Visual Studio Code**
-
-```bash
-code .
-```
-
-**4. Run the application**
-
-- Open `index.html` in VS Code.
-- Right-click inside the file.
-- Select **Open with Live Server**.
-- The application will open in your default browser.
-
-You can now start using Focus State!
+No installation, downloads, or local setup are required. Open the link in your browser and start using Focus State!
 
 ---
 
-## ⚙️ How It Works
+## How It Works
 
 1. Select your preferred timer mode.
 2. Set your desired focus and break durations.
@@ -184,7 +160,7 @@ Supported productivity data is stored in the browser using localStorage, allowin
 
 ---
 
-## 🎯 Project Purpose
+## Project Purpose
 
 The primary goal of Focus State is to create a simple yet effective productivity environment that encourages consistency, concentration, and better time management.
 
@@ -199,7 +175,7 @@ This project was also developed as a practical learning experience to strengthen
 
 ---
 
-## 🔮 Future Improvements
+## Future Improvements
 
 Possible enhancements for future versions include:
 
@@ -211,12 +187,12 @@ Possible enhancements for future versions include:
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 Developed as a personal web development project to explore front-end development and build a practical productivity application.
 
 ---
 
-⭐ If you find Focus State useful, consider giving this repository a star!
+If you find Focus State useful, consider giving this repository a star!
 
-**Find your focus. Stay consistent. Enter your Focus State. 🎯**
+**Find your focus. Stay consistent. Enter your Focus State.**
