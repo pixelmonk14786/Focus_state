@@ -175,16 +175,6 @@ This project was also developed as a practical learning experience to strengthen
 
 ---
 
-## Future Improvements
-
-Possible enhancements for future versions include:
-
-- Daily motivational quotes.
-- More background environments and ambient sounds.
-- Exporting productivity statistics.
-- Improved productivity analytics.
-- Additional customization options.
-
 ---
 
 ## Author
@@ -193,6 +183,5 @@ Developed as a personal web development project to explore front-end development
 
 ---
 
-If you find Focus State useful, consider giving this repository a star!
 
 **Find your focus. Stay consistent. Enter your Focus State.**
