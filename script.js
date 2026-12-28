@@ -288,7 +288,7 @@ function playThemeSound(soundFile) {
     const slider =
         document.getElementById("volumeSlider");
 
-    themeAudio = new Audio("Sounds/" + soundFile);
+    themeAudio = new Audio("Sounds/" + SoundFile);
 
     themeAudio.loop = true;
 
