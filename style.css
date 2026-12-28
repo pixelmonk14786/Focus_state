@@ -1,0 +1,109 @@
+:root { --accent: #8ea2ff; --accent-2: #c3a6ff; --text: #eef0fa; --muted: #b4b9d0; --line: rgba(255,255,255,.12); --glass: rgba(16,19,38,.62); }
+body[data-mode="short"], body[data-mode="long"] { --accent: #6fd3b8; --accent-2: #9be0f0; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { min-height: 100%; }
+body {
+  position: relative;
+  isolation: isolate;
+  font-family: Sora, system-ui, sans-serif;
+  min-height: 100vh;
+  color: var(--text);
+  background: #0d1020;
+  overflow-x: hidden;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; color: var(--text); transition: background .2s, transform .2s; }
+button:active { transform: scale(.97); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Keep the video and overlay fixed behind the application, not in page flow. */
+#backgroundVideo,
+#darkOverlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#backgroundVideo {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+  pointer-events: none;
+}
+#darkOverlay {
+  background: rgba(0, 0, 0, .45);
+  z-index: -1;
+  pointer-events: none;
+}
+.app {
+  position: relative;
+  z-index: 1;
+}
+
+.app { max-width: 1040px; margin: 0 auto; padding: 24px; }
+.header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.logo { font-weight: 600; font-size: 20px; }
+.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--glass); border: 1px solid var(--line); }
+.tabs button, .mode-button { border: 0; background: transparent; padding: 9px 16px; border-radius: 10px; font-size: 14px; }
+.tabs button.active, .mode-button.active { background: rgba(255,255,255,.14); box-shadow: inset 0 -2px var(--accent); }
+
+.workspace { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+.side { display: grid; gap: 20px; }
+.timer-card, .panel { background: var(--glass); border: 1px solid var(--line); border-radius: 20px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.timer-card { padding: 32px; text-align: center; border-radius: 28px; }
+.panel { padding: 22px; }
+h1 { font-size: 26px; font-weight: 300; margin-bottom: 18px; }
+h2, h3 { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+
+.task-label { font-size: 13px; color: var(--muted); }
+.task-input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--text); text-align: center; font-size: 19px; padding: 10px; margin-bottom: 20px; }
+.task-input:focus { border-bottom-color: var(--accent); }
+.modes { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+
+.ring { position: relative; width: min(320px, 100%); aspect-ratio: 1; margin: 26px auto; display: grid; place-items: center; }
+.progress-bar { --progress: 0%; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--accent), var(--accent-2) var(--progress), rgba(255,255,255,.1) 0);
+  -webkit-mask: radial-gradient(closest-side, transparent 93%, #000 94%);
+  mask: radial-gradient(closest-side, transparent 93%, #000 94%); }
+#timer { font-size: clamp(36px, 10vw, 52px); font-weight: 300; font-variant-numeric: tabular-nums; }
+#modeLabel { color: var(--muted); font-size: 14px; }
+
+.controls { display: flex; justify-content: center; gap: 12px; }
+.start-button, .apply-button { border: 0; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0d1020; font-weight: 600; border-radius: 14px; padding: 14px 44px; }
+.control-button, .small-button, .settings-button, .reset-sessions-button { background: rgba(255,255,255,.07); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; }
+.start-button:hover, .apply-button:hover { transform: translateY(-2px); }
+.control-button:hover, .small-button:hover, .settings-button:hover, .reset-sessions-button:hover, .mode-button:hover, .tabs button:hover { background: rgba(255,255,255,.16); }
+.session-counter { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 26px 0 16px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.reset-sessions-button { font-size: 12px; padding: 7px 12px; }
+
+.settings-panel { display: none; margin-top: 18px; text-align: left; }
+.settings-panel.show { display: block; }
+label { font-size: 13px; }
+.settings-panel label, .video-controls label { display: block; margin: 14px 0 6px; color: var(--muted); }
+.settings-panel input, select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: #1b1f38; color: var(--text); }
+.apply-button { margin-top: 16px; padding: 10px 24px; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.small-button { margin-top: 10px; }
+
+.stats-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.stat-box div { font-size: 20px; }
+.stat-box span, .card span, .card small { font-size: 12px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+.card { display: flex; flex-direction: column; gap: 8px; }
+.card strong { font-size: 30px; font-weight: 300; }
+.chart-box { position: relative; height: 300px; }
+
+@media (max-width: 800px) {
+  .workspace { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .app { padding: 14px; }
+  .timer-card { padding: 22px 16px; }
+  .cards { grid-template-columns: 1fr; }
+  .panel { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

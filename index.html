@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FocusPomodoro</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-mode="pomodoro">
+
+    <!-- ================= VIDEO BACKGROUND ================= -->
+
+    <video id="backgroundVideo" autoplay muted loop playsinline>
+        <source src="videos/City.mp4" type="video/mp4">
+    </video>
+
+    <!-- Dark overlay -->
+    <div id="darkOverlay"></div>
+
+    <!-- ================= MAIN APP ================= -->
+
+    <main class="app">
+
+        <header class="header">
+            <div class="logo">Focus State</div>
+            <nav class="tabs">
+                <button id="timerTab" class="active" onclick="showView('timer')">Timer</button>
+                <button id="statsTab" onclick="showView('stats')">Statistics</button>
+            </nav>
+        </header>
+
+        <div id="timerView" class="workspace">
+
+        <!-- ================= TIMER CARD ================= -->
+
+        <section class="timer-card">
+
+            <label class="task-label" for="taskInput">Current task</label>
+
+            <input
+                type="text"
+                id="taskInput"
+                class="task-input"
+                placeholder="What are you working on?"
+            >
+
+
+            <!-- Timer Modes -->
+
+            <div class="modes">
+
+                <button
+                    class="mode-button active"
+                    id="pomodoroMode"
+                    onclick="changeMode('pomodoro')">
+                    Pomodoro
+                </button>
+
+                <button
+                    class="mode-button"
+                    id="shortBreakMode"
+                    onclick="changeMode('short')">
+                    Short Break
+                </button>
+
+                <button
+                    class="mode-button"
+                    id="longBreakMode"
+                    onclick="changeMode('long')">
+                    Long Break
+                </button>
+
+            </div>
+
+
+            <div class="ring">
+                <div id="progressBar" class="progress-bar"></div>
+                <div class="timer-container">
+                    <div id="timer">00:20:00</div>
+                    <div id="modeLabel">Focus time</div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+
+            <div class="controls">
+
+                <button
+                    id="startButton"
+                    class="start-button"
+                    onclick="toggleTimer()">
+                    Start
+                </button>
+
+                <button
+                    class="control-button"
+                    onclick="resetTimer()">
+                    Reset
+                </button>
+
+            </div>
+            <div class="session-counter">
+                <span><strong id="sessionCount">0</strong> sessions completed</span>
+                <button class="reset-sessions-button" onclick="resetSessions()">Reset count</button>
+            </div>
+
+            <!-- Settings -->
+
+            <button
+                class="settings-button"
+                onclick="toggleSettings()">
+
+                ⚙ Settings
+
+            </button>
+
+
+            <!-- Settings Panel -->
+
+            <div
+                id="settingsPanel"
+                class="settings-panel">
+
+                <h3>Timer Settings</h3>
+
+                <label>
+                    Pomodoro (minutes)
+                </label>
+
+                <input
+                    type="number"
+                    id="pomodoroDuration"
+                    value="20"
+                    min="1"
+                    max="120"
+                >
+
+                <label>
+                    Short Break (minutes)
+                </label>
+
+                <input
+                    type="number"
+                    id="shortDuration"
+                    value="5"
+                    min="1"
+                    max="60"
+                >
+
+                <label>
+                    Long Break (minutes)
+                </label>
+
+                <input
+                    type="number"
+                    id="longDuration"
+                    value="15"
+                    min="1"
+                    max="60"
+                >
+
+                <button
+                    class="apply-button"
+                    onclick="applySettings()">
+
+                    Apply
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= VIDEO CONTROLS ================= -->
+
+        <aside class="side">
+        <section class="panel today">
+            <h2>Today</h2>
+            <div class="stats-container">
+                <div class="stat-box"><div id="dashboardSessions">0</div><span>Sessions</span></div>
+                <div class="stat-box"><div id="focusTime">0m</div><span>Focus time</span></div>
+                <div class="stat-box"><div id="streak">0</div><span>Day streak</span></div>
+            </div>
+        </section>
+
+        <section class="video-controls panel">
+
+            <h3>Background</h3>
+
+            <!-- Video selector -->
+
+            <select
+    id="videoSelector"
+    onchange="changeBackground()">
+
+    <option value="videos/City">
+        🌃 City
+    </option>
+
+    <option value="videos/Rain">
+        🌧 Rain
+    </option>
+
+    <option value="videos/Nature">
+        🌳 Nature
+    </option>
+
+    <option value="videos/Ocean">
+        🌊 Ocean
+    </option>
+
+</select>
+
+            <!-- Volume -->
+
+            <label>
+                🔊 Volume
+            </label>
+
+            <input
+                type="range"
+                id="volumeSlider"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.5"
+                onchange="changeVolume()"
+            >
+
+
+            <!-- Mute -->
+
+            <button
+                class="small-button"
+                onclick="toggleMute()"
+                id="muteButton">
+
+                Unmute
+
+            </button>
+
+
+            <!-- Overlay -->
+
+            <label>
+                🌑 Darkness
+            </label>
+
+            <input
+                type="range"
+                id="overlaySlider"
+                min="0"
+                max="0.8"
+                step="0.05"
+                value="0.45"
+                onchange="changeOverlay()"
+            >
+
+        </section>
+
+        </aside>
+        </div>
+
+        <div id="statsView" class="dashboard" hidden>
+            <h1>Your focus statistics</h1>
+            <div class="cards">
+                <article class="panel card"><span>Focus time today</span><strong id="focusToday">0</strong></article>
+                <article class="panel card"><span>Sessions today</span><strong id="sessionsToday">0</strong></article>
+                <article class="panel card"><span>Focus this week</span><strong id="weekTotal">0</strong><small>Last 7 days</small></article>
+                <article class="panel card"><span>Daily average</span><strong id="dailyAverage">0</strong><small>Across the last 7 days</small></article>
+                <article class="panel card"><span>Most productive day</span><strong id="bestDay">0</strong><small id="bestDayDetail"></small></article>
+                <article class="panel card"><span>Total completed sessions</span><strong id="totalSessions">0</strong><small><span id="allTimeFocus">0m</span> focused all time</small></article>
+            </div>
+            <section class="panel">
+                <h2>Last 7 days</h2>
+                <p id="chartMessage"></p>
+                <div class="chart-box"><canvas id="weeklyChart" aria-label="Focus minutes for each of the last seven days"></canvas></div>
+            </section>
+        </div>
+
+    </main>
+
+
+    <!-- JavaScript -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
