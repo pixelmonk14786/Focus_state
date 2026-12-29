@@ -379,13 +379,13 @@ function changeBackground() {
         playThemeSound("City.wav");
     } 
     else if (selectedVideo.includes("rain")) {
-        playThemeSound("Raining.wav");
+        playThemeSound("Rain.wav");
     } 
     else if (selectedVideo.includes("nature")) {
         playThemeSound("Nature.wav");
     } 
     else if (selectedVideo.includes("ocean")) {
-        playThemeSound("OceanWaves.wav");
+        playThemeSound("Ocean.wav");
     }
 
 }
