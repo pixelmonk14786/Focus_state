@@ -376,16 +376,16 @@ function changeBackground() {
         const selectedVideo = selector.value.toLowerCase();
 
     if (selectedVideo.includes("city")) {
-        playThemeSound("City.wav");
+        playThemeSound("Sounds/City.wav");
     } 
     else if (selectedVideo.includes("rain")) {
-        playThemeSound("Rain.wav");
+        playThemeSound("Sounds/Raining.wav");
     } 
     else if (selectedVideo.includes("nature")) {
-        playThemeSound("Nature.wav");
+        playThemeSound("Sounds/Nature.wav");
     } 
     else if (selectedVideo.includes("ocean")) {
-        playThemeSound("Ocean.wav");
+        playThemeSound("Sounds/OceanWaves.wav");
     }
 
 }
